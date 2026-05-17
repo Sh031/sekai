@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 255 255 255;
+  --foreground: 17 24 39;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: rgb(var(--foreground));
+  background:
+    radial-gradient(at 12% 8%, rgba(244, 114, 182, 0.12) 0px, transparent 50%),
+    radial-gradient(at 92% 12%, rgba(34, 211, 238, 0.12) 0px, transparent 50%),
+    radial-gradient(at 50% 92%, rgba(250, 204, 21, 0.10) 0px, transparent 50%),
+    rgb(var(--background));
+  min-height: 100vh;
+}
+
+@layer components {
+  .sekai-logo {
+    @apply bg-gradient-to-r from-pink-500 via-yellow-400 to-cyan-500 bg-clip-text text-transparent;
+    background-size: 200% 200%;
+    animation: gradient-shift 8s ease infinite;
+  }
+
+  .rainbow-divider {
+    background: linear-gradient(
+      90deg,
+      #ec4899 0%,
+      #f59e0b 25%,
+      #84cc16 50%,
+      #06b6d4 75%,
+      #8b5cf6 100%
+    );
+    height: 4px;
+    border-radius: 9999px;
+  }
+
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-sm border border-white/40 shadow-xl;
+  }
+}
+
+@keyframes gradient-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
